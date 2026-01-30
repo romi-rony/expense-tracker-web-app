@@ -3,9 +3,13 @@ const salaryInput = document.getElementById("salary");
 const incomeDisplay = document.getElementById("incomeAmt");
 const salaryError = document.getElementById("salaryError");
 const expenseForm = document.getElementById("expenseForm");
+const expenseBtn = document.getElementById("expenseBtn")
 const expenseFormError = document.getElementById("expenseFormError");
 const clearBtn = document.getElementById("clearBtn");
 const expenseList = document.getElementById("expenseList");
+
+let isEditing = false;
+let expenseEditId = null;
 
 // function to retrieve complete data from local storage
 function getBudgetData() {
@@ -57,19 +61,39 @@ function saveExpense(expensesArray) {
 
 // Here is the temporary js array that store data and creation of every expense object
 function addExpense(amount, category, description, date) {
-  const expenses = getExpenses();
+  let expenses = getExpenses();
 
-  const newExpense = {
-    id: Date.now(),
-    amount: parseFloat(amount),
-    category: category,
-    description: description,
-    date: date
+  if (isEditing) {
+    expenses = expenses.map((expense) => {
+      if (expense.id === expenseEditId) {
+        return {
+          ...expense,
+          amount: parseFloat(amount),
+          category: category,
+          description: description,
+          date: date
+        };
+      }
+      return expense;
+    });
+
+    isEditing = false;
+    expenseEditId = null;
+    expenseBtn.textContent = "Add Expense";
+
+  } else {
+      const newExpense = {
+      id: Date.now(),
+      amount: parseFloat(amount),
+      category: category,
+      description: description,
+      date: date
+    };
+    expenses.push(newExpense);
   }
 
-  expenses.push(newExpense);
-  saveExpense(expenses);  
-  return newExpense;
+  saveExpense(expenses); 
+  displayExpense();
 }
 
 // Get the deleted expenses from local storage
@@ -117,9 +141,23 @@ function displayExpense() {
     li.className = "list-group-item";
     li.dataset.id = element.id
 
-    li.innerHTML = `<div class="d-flex justify-content-between"><span>${element.description}</span><span>${element.amount}</span><button class="btn delete-btn text-danger sm fw-bold float-end py-0">Delete</button></div>`;
+    li.innerHTML = `<div class="d-flex justify-content-between"><span>${element.description}</span><span>${element.amount}</span><div><button class="btn edit-btn text-primary sm fw-bold py-0">Edit</button><button class="btn delete-btn text-danger sm fw-bold float-end py-0">Delete</button></div></div>`;
     expenseList.append(li);
   });
+}
+
+// Function for updsating the existing expense
+function updateExpense(expenseId) {
+  let expenses = getExpenses();
+
+  const expenseToEdit = expenses.find(expense => expense.id === expenseId);
+  expenseForm.spentAmt.value = expenseToEdit.amount;
+  expenseForm.category.value = expenseToEdit.category;
+  expenseForm.description.value = expenseToEdit.description;
+  expenseForm.date.value = expenseToEdit.date;
+  isEditing = true;
+  expenseEditId = expenseToEdit.id;
+  expenseBtn.textContent = "Update Expense";
 }
 
 // added this because everytime I was loading the existing salary wasn't visible only the salary entered at that time was visible
@@ -195,6 +233,11 @@ expenseList.addEventListener("click", (e) => {
 
   if(e.target.classList.contains("delete-btn")) {
     deleteExpense(id);
+    displayExpense();
+  }
+
+  if(e.target.classList.contains("edit-btn")) {
+    updateExpense(id);
     displayExpense();
   }
 })
