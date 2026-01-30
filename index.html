@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style/trackerStyle.css">
+</head>
+<body class="bg-light">
+  <div class="todo-container container p-5 mt-5 rounded-2 d-flex justify-content-center">
+    <div class="card shadow todo-card w-100">
+      <div class="card-body">
+          <h2 class="text-center mb-3">Expense Tracker</h2>
+        <div class="row mb-3">
+          <div class="input-group w-50">
+            <input type="number" id="salary" class="form-control" placeholder="Enter your monthly income...">
+            <button type="button" class="btn btn-primary" id="addBtn">Add</button>
+            <span class="text-danger" id="salaryError"></span>
+          </div>
+          <div class="col-6"><p>Monthly Income:  <span id="incomeAmt"></span></p></div>
+        </div>
+        <h5>Add Expense Record</h5>
+        <form id="expenseForm">
+          <label class="form-label" for="spentAmt">Amount</label>
+          <input type="number" class="form-control" name="spentAmt" id="spentAmt" placeholder="100, 500, etc">
+          <label class="form-label">Category</label>
+          <select class="form-select" aria-label="Default select example" name="category" id="category">
+            <option value="">Select Category</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="shopping">Shopping</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="bills">Bills</option>
+            <option value="health">Health</option>
+            <option value="other">Others</option>
+          </select>
+          <label class="form-label" for="description">Description</label>
+          <input type="text" class="form-control" name="description" id="description" placeholder="eg. weekly groceris, uber to office...">
+          <label class="form-label" for="date">Date</label>
+          <input type="date" class="form-control" name="date" id="date">
+          <div class="d-flex justify-content-between mt-3">
+            <button class="btn btn-secondary" id="expenseBtn">Add Expense</button>
+            <span id="expenseFormError" class="text-danger"></span>
+          </div>
+        </form>
+
+        <div class="d-flex align-items-center justify-content-between mt-2"><h5 class="text-center mb-0">Expense List</h5><button class="btn btn-danger rounded-1" id="clearBtn">Clear All</button></div>
+        <ul id="expenseList" class="list-group text-capitalize mt-3"></ul>
+
+
+        <!-- <h3 class="text-center my-3">Expense Summary</h3>
+        <p>Total Amount Spent : <span id="totalSpentAmt">0</span></p>
+   -->
+      </div>
+    </div>
+  </div>
+  <script src="script_file/expenseFunction.js"></script>
+</body>
+</html>
