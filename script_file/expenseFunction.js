@@ -47,7 +47,7 @@ function displayIncome() {
   incomeDisplay.textContent = income;
 }
 
-// Retrieve the exopense from the local storage
+// Retrieve the expense from the local storage
 function getExpenses() {
   return getBudgetData().expenses;
 }
@@ -216,13 +216,24 @@ expenseForm.addEventListener("submit", (f) => {
 
 
 
-// clearBtn.addEventListener("click", () => {
-//   const expenses = getExpenses();
-//   if (expenses.length === 0) {
-//     return;
-//   }
+clearBtn.addEventListener("click", () => {
+  const data = getBudgetData();
 
-// })
+  const isConfirm = confirm("Are you sure you want to delete the data?");
+
+  if (!isConfirm) return;
+
+  if (data.expenses.length === 0) {
+    return;
+  }
+    
+  data.deletedExpenses.push(...data.expenses);
+
+  data.expenses = [];
+
+  saveBudgetData(data);
+  displayExpense();
+})
 
 expenseList.addEventListener("click", (e) => {
   const li = e.target.closest("li");
